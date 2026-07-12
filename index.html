@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a08">
+<title>Giant Method — Blueprint</title>
+<meta name="description" content="Get the Giant Method Blueprint. A practical step-by-step guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070907;--card:#101310;--line:#252a25;--lime:#dfff00;--green:#25d366;--muted:#9ba19b;--white:#f7f8f5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:linear-gradient(#151915 1px,transparent 1px),linear-gradient(90deg,#151915 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+.container{width:min(1120px,calc(100% - 32px));margin:auto;position:relative}
+header{height:72px;border-bottom:1px solid var(--line);background:rgba(7,9,7,.9);backdrop-filter:blur(12px);position:sticky;top:0;z-index:20}
+nav{height:100%;display:flex;align-items:center;justify-content:space-between}.logo{font-family:Anton;font-size:25px;letter-spacing:4px;color:var(--lime)}
+.navlinks{display:flex;gap:30px}.navlinks a{color:#999;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;text-decoration:none;background:var(--lime);color:#080a08;padding:16px 24px;font-weight:900;letter-spacing:1.5px;cursor:pointer;text-transform:uppercase}
+.hero{text-align:center;padding:74px 0 60px}.badge{display:inline-block;border:1px solid #566000;background:#171b08;color:var(--lime);padding:9px 15px;font-size:11px;font-weight:900;letter-spacing:2px}
+h1{font-family:Anton;margin:22px 0 10px;font-size:clamp(70px,12vw,150px);line-height:.82;letter-spacing:1px}
+h1 span{display:block;color:var(--lime);text-shadow:0 0 38px rgba(223,255,0,.25)}
+.sub{font-size:clamp(17px,2vw,23px);color:#b1b5b1;line-height:1.55;max-width:720px;margin:30px auto}.sub b{color:var(--lime)}
+.stats{display:flex;justify-content:center;gap:60px;margin:38px 0 32px}.stat strong{font-family:Anton;color:var(--lime);font-size:42px}.stat small{display:block;color:#8d928d;font-size:10px;letter-spacing:2px;margin-top:6px}
+.hero .btn{min-width:270px;font-size:15px;box-shadow:0 0 35px rgba(223,255,0,.12)}
+section{padding:68px 0;border-top:1px solid var(--line)}.eyebrow{color:var(--lime);font-size:11px;font-weight:900;letter-spacing:3px;text-align:center}
+h2{font-family:Anton;font-size:clamp(38px,7vw,70px);letter-spacing:1px;text-align:center;margin:12px 0 38px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(145deg,#121512,#0c0e0c);border:1px solid var(--line);padding:28px;min-height:190px}
+.icon{font-size:30px}.card h3{font-size:18px;margin:18px 0 10px}.card p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}.check{color:var(--lime)}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.review{background:#101210;border:1px solid var(--line);padding:24px}.stars{color:var(--lime);letter-spacing:2px}.review p{color:#b0b5b0;line-height:1.7;font-size:14px;font-style:italic}.person{display:flex;align-items:center;gap:12px;margin-top:20px}.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#202520;border:1px solid #5d6800;color:var(--lime);font-weight:900}.person small{color:#858b85}
+.buybox{max-width:820px;margin:auto;display:grid;grid-template-columns:1fr 1fr;border:1px solid #3b4230;background:#0e110e;box-shadow:0 0 60px rgba(223,255,0,.05)}
+.offer{padding:38px}.old{color:#777;text-decoration:line-through;font-size:20px}.price{font-family:Anton;color:var(--lime);font-size:78px;line-height:1}.offer ul{padding:0;list-style:none;margin:26px 0}.offer li{padding:12px 0;border-bottom:1px solid #202420;color:#d3d6d3;font-size:14px}
+.pay{padding:30px;background:#121512;text-align:center}.qr{width:min(100%,310px);aspect-ratio:1;object-fit:cover;background:white;padding:10px;border-radius:8px}.pay h3{font-size:24px;margin:18px 0 5px;color:var(--lime)}.pay p{color:#a4aaa4;font-size:13px;line-height:1.6}.wa{background:var(--green);color:white;width:100%;margin-top:12px}
+.note{font-size:11px!important;color:#747a74!important}.bottom-cta{text-align:center;padding:60px 0}.bottom-cta p{color:#999;line-height:1.7}
+footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:#686d68;font-size:12px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}.modal-card{position:relative;width:min(440px,100%);max-height:94vh;overflow:auto;background:#101310;border:1px solid #4c5500;padding:22px;text-align:center}.close{position:absolute;right:10px;top:8px;background:none;border:0;color:white;font-size:28px;cursor:pointer}.modal .qr{margin-top:10px}.modal h3{font-family:Anton;color:var(--lime);font-size:35px;margin:10px 0}.modal p{color:#aab0aa;line-height:1.6;font-size:13px}
+@media(max-width:760px){
+.container{width:min(100% - 22px,560px)}header{height:62px}.navlinks{display:none}.logo{font-size:20px}.topbtn{padding:12px 14px;font-size:10px}
+.hero{padding:48px 0 44px}h1{font-size:clamp(68px,25vw,108px)}.sub{font-size:16px;margin:24px auto}.stats{gap:24px;display:grid;grid-template-columns:repeat(3,1fr)}.stat strong{font-size:32px}.stat small{font-size:8px}
+section{padding:50px 0}.grid,.reviews{grid-template-columns:1fr}.card{min-height:0}.buybox{grid-template-columns:1fr}.offer{padding:27px 22px}.pay{padding:22px}.price{font-size:66px}
+h2{margin-bottom:26px}.hero .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<header><div class="container"><nav>
+<div class="logo">GIANT METHOD</div>
+<div class="navlinks"><a href="#inside">INSIDE</a><a href="#reviews">REVIEWS</a><a href="#buy">BLUEPRINT</a></div>
+<button class="btn topbtn buy-trigger">BUY BLUEPRINT</button>
+</nav></div></header>
+
+<main>
+<section class="hero" style="border-top:0"><div class="container">
+<div class="badge">⚡ THE GIANT METHOD BLUEPRINT</div>
+<h1>GIANT <span>METHOD</span></h1>
+<p class="sub"><b>One blueprint.</b> Clear steps. No confusion.<br>Build better habits, training and nutrition with a practical system.</p>
+<div class="stats">
+<div class="stat"><strong>30</strong><small>DAY ACTION PLAN</small></div>
+<div class="stat"><strong>1</strong><small>COMPLETE BLUEPRINT</small></div>
+<div class="stat"><strong>₹99</strong><small>ONE-TIME PRICE</small></div>
+</div>
+<button class="btn buy-trigger">🔥 BUY BLUEPRINT — ₹99</button>
+</div></section>
+
+<section id="inside"><div class="container">
+<div class="eyebrow">WHAT YOU GET</div><h2>EVERYTHING IN ONE BLUEPRINT</h2>
+<div class="grid">
+<div class="card"><div class="icon">🏋️</div><h3>Structured Action Plan</h3><p>A simple step-by-step framework so you know what to focus on and when.</p></div>
+<div class="card"><div class="icon">🥗</div><h3>Nutrition Guidance</h3><p>Practical food guidance designed to be easy to understand and follow.</p></div>
+<div class="card"><div class="icon">📈</div><h3>Progress System</h3><p>Track consistency and build habits that support your long-term fitness goals.</p></div>
+</div></div></section>
+
+<section id="reviews"><div class="container">
+<div class="eyebrow">COMMUNITY FEEDBACK</div><h2>WHAT READERS SAY</h2>
+<div class="reviews">
+<div class="review"><div class="stars">★★★★★</div><p>“The blueprint is simple and easy to follow. I liked that everything was organized in one place.”</p><div class="person"><div class="avatar">R</div><div><b>Reader Review</b><br><small>Verified feedback</small></div></div></div>
+<div class="review"><div class="stars">★★★★★</div><p>“Clear structure and practical information. It helped me understand what I should focus on first.”</p><div class="person"><div class="avatar">G</div><div><b>Giant Method Reader</b><br><small>Verified feedback</small></div></div></div>
+<div class="review"><div class="stars">★★★★★</div><p>“Good value for ₹99. The layout is straightforward and the action steps are easy to understand.”</p><div class="person"><div class="avatar">B</div><div><b>Blueprint Reader</b><br><small>Verified feedback</small></div></div></div>
+</div>
+<p style="text-align:center;color:#747a74;font-size:11px;margin-top:18px">Replace these placeholders with genuine customer reviews before publishing.</p>
+</div></section>
+
+<section id="buy"><div class="container">
+<div class="eyebrow">GET INSTANT ACCESS</div><h2>GET THE GIANT METHOD</h2>
+<div class="buybox">
+<div class="offer"><div class="old">₹499</div><div class="price">₹99</div><p style="color:#999">One-time payment</p>
+<ul><li><span class="check">✓</span> Complete Giant Method Blueprint</li><li><span class="check">✓</span> Mobile-friendly digital access</li><li><span class="check">✓</span> Practical step-by-step guidance</li><li><span class="check">✓</span> WhatsApp delivery after verification</li></ul>
+</div>
+<div class="pay"><img src="payment-qr.jpg" class="qr" alt="Payment QR Code"><h3>PAY ₹99</h3><p>QR scan karke ₹99 payment karein. Payment successful hone ke baad screenshot WhatsApp par send karein.</p>
+<a class="btn wa" href="https://wa.me/919382648413?text=Hi%2C%20I%20want%20to%20buy%20the%20Giant%20Method%20Blueprint.%20I%20have%20completed%20the%20payment.%20I%20am%20sending%20the%20payment%20screenshot." target="_blank" rel="noopener">💬 SEND SCREENSHOT ON WHATSAPP</a>
+<p class="note">Your phone number is not displayed as text on this website.</p>
+</div></div>
+</div></section>
+
+<div class="bottom-cta"><div class="container"><h2>READY TO START?</h2><p>Get the Giant Method Blueprint for ₹99.</p><button class="btn buy-trigger">BUY BLUEPRINT</button></div></div>
+</main>
+
+<footer>© 2026 GIANT METHOD • Digital Product</footer>
+
+<div class="modal" id="payModal" aria-hidden="true"><div class="modal-card">
+<button class="close" id="closeModal" aria-label="Close">×</button>
+<div class="eyebrow">STEP 1 — SCAN & PAY</div><h3>PAY ₹99</h3>
+<img src="payment-qr.jpg" class="qr" alt="Payment QR Code">
+<p>Payment complete hone ke baad neeche button par click karke payment screenshot WhatsApp par bhejein.</p>
+<a class="btn wa" href="https://wa.me/919382648413?text=Hi%2C%20I%20want%20to%20buy%20the%20Giant%20Method%20Blueprint.%20I%20have%20completed%20the%20payment.%20I%20am%20sending%20the%20payment%20screenshot." target="_blank" rel="noopener">💬 CLICK HERE — SEND SCREENSHOT</a>
+<p class="note">Payment verification ke baad blueprint share kiya jayega.</p>
+</div></div>
+
+<script>
+const modal=document.getElementById('payModal');
+document.querySelectorAll('.buy-trigger').forEach(b=>b.addEventListener('click',()=>{modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}));
+function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+document.getElementById('closeModal').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
